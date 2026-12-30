@@ -1,5 +1,19 @@
 # The Industrial Revolution at Home
 
+I logged 92 hours on my Bambu Lab X2D in the first week. I already have an H3C on the way.
+
+Yes, I convinced my wife I needed two 3D printers. And that the second one needed to be top of the line.
+
+I knew I’d love this hobby. I had no idea how hooked I’d be.
+
+I’ve been building microcontroller LED projects for 14 years. I write software for a living and for fun, so I usually have a few projects in flight. Every so often, though, I want to put down the keyboard, pull out my multimeter and soldering iron, and make something I can hand to somebody.
+
+I’ve yet to get the same “holy shit, you made that?” reaction from someone looking at my software that I get when I turn on a bunch of LEDs.
+
+The part I always got hung up on was CAD. I could design a circuit board and write the firmware, but building a decent enclosure for the damn thing was another story. Now I can work on the enclosure with the same laptop, editor, AI agent, and Git workflow I use to write software.
+
+## A 12-minute window into my Git history
+
 At 10:05 one evening in December, I committed a new design for the housing of my LED infinity mirror collar. I’d replaced a rigid frame with a slim, rounded shell and a separate flexible buckle.
 
 At 10:17, I committed another change.
@@ -56,7 +70,7 @@ I used to think of upgrading the electronics and redesigning the housing as two 
 
 ## What $650 buys you
 
-I recently ordered a [Bambu Lab X2D](https://www.3dpexperts.com/shop/bambu-lab-x2d). The base model lists for $649. It has two nozzles.
+My first printer was a [Bambu Lab X2D](https://www.3dpexperts.com/shop/bambu-lab-x2d). The base model lists for $649. It has two nozzles.
 
 One of the best uses for that second nozzle is printing the interface between a part and its temporary supports in a different material so the supports come away more easily. If you’ve ever spent 20 minutes digging plastic out of a little channel you very deliberately designed to be empty, you’ll appreciate why I care about this.
 
@@ -67,6 +81,8 @@ If I’m unsure about the clearance on those rails, I can print an inch of the h
 I’ve spent time going back and forth with manufacturers about quotes, materials, and whether the entire collar would fit in a particular machine. All perfectly reasonable conversations to have when I’m ready to make the whole thing.
 
 I’d prefer to answer the question “Does this slide?” at home.
+
+Of course, that assumes I can walk away from the printer long enough to do anything else. The caveman in me is perfectly happy to stand there and watch it lay down plastic, one line at a time.
 
 ## A market of one
 
