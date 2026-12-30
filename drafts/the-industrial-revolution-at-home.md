@@ -2,17 +2,25 @@
 
 I logged 92 hours on my Bambu Lab X2D in the first week. I already have an H3C on the way.
 
-Yes, I convinced my wife I needed two 3D printers. And that the second one needed to be top of the line.
+Yes, I convinced my wife I needed two 3D printers. And the top of the line at that.
 
-I knew I’d love this hobby. I had no idea how hooked I’d be.
+I knew I’d love it. I had no idea how obsessed I’d get. But the number that still blows my mind is how I spent those 92 hours. **Over 85% of my print time went to my own custom designs.**
 
-I’ve been building microcontroller LED projects for 14 years. I write software for a living and for fun, so I usually have a few projects in flight. Every so often, though, I want to put down the keyboard, pull out my multimeter and soldering iron, and make something I can hand to somebody.
+Until recently, I was planning to hire somebody to design the very thing I’m now printing at home.
 
-I’ve yet to get the same “holy shit, you made that?” reaction from someone looking at my software that I get when I turn on a bunch of LEDs.
+## Fourteen years of LEDs and one hell of a CAD hurdle
 
-The part I always got hung up on was CAD. I could design a circuit board and write the firmware, but building a decent enclosure for the damn thing was another story. Now I can work on the enclosure with the same laptop, editor, AI agent, and Git workflow I use to write software.
+I write software for a living and for fun. I’ve always got a few projects in flight because it’s so easy for me to go from “I wonder if this would work” to trying it out.
 
-## A 12-minute window into my Git history
+For the last 14 years, I’ve also been building LED projects with microcontrollers. Every so often I get the itch to pull out my multimeter and soldering iron, brush up on my electrical engineering, and write some firmware. There’s a particular satisfaction in handing somebody a thing I made and watching their face when it lights up. I’ve never quite gotten that from software.
+
+The part I always got hung up on was CAD.
+
+I’ve spent over three years iterating on a custom printed circuit board for my LED infinity mirror collar. I hired a contractor to build the PCB prototype because, well, electronic CAD is hard too. Next on my list was hiring a product designer to figure out how to wrap the whole thing around my neck.
+
+Now I’m designing the housing myself with the same laptop, editor, AI agent, and Git workflow I use to write software. And I AM HOOKED.
+
+## Twelve minutes in my Git history
 
 At 10:05 one evening in December, I committed a new design for the housing of my LED infinity mirror collar. I’d replaced a rigid frame with a slim, rounded shell and a separate flexible buckle.
 
@@ -31,8 +39,6 @@ As a software engineer who’s spent years tinkering with hardware, I’m probab
 ## I just wanted to make a cool collar
 
 I originally followed [Adafruit’s Infinity Mirror Collar guide](https://learn.adafruit.com/infinity-mirror-collar). Put a strip of LEDs between two reflective surfaces, one of which you can see through, and you get what looks like a tunnel of lights disappearing into your neck.
-
-Naturally, I ended up designing custom circuit boards.
 
 Over the years, [the project](https://github.com/rsmets/LED-Infinity-Collar) has grown to include a flexible LED board, a mainboard, a battery, firmware, and a housing that has to bend comfortably around a human neck while keeping the reflective films spaced correctly.
 
@@ -70,7 +76,7 @@ I used to think of upgrading the electronics and redesigning the housing as two 
 
 ## What $650 buys you
 
-My first printer was a [Bambu Lab X2D](https://www.3dpexperts.com/shop/bambu-lab-x2d). The base model lists for $649. It has two nozzles.
+The base [Bambu Lab X2D](https://www.3dpexperts.com/shop/bambu-lab-x2d) lists for $649 and has two nozzles.
 
 One of the best uses for that second nozzle is printing the interface between a part and its temporary supports in a different material so the supports come away more easily. If you’ve ever spent 20 minutes digging plastic out of a little channel you very deliberately designed to be empty, you’ll appreciate why I care about this.
 
@@ -88,14 +94,12 @@ Of course, that assumes I can walk away from the printer long enough to do anyth
 
 The first Industrial Revolution made it economical to manufacture enormous quantities of the same thing. What excites me about this one is how little demand you need to justify making something at all.
 
-My favorite example is a replacement knob for an old stereo. You could probably buy one. Now imagine you want a bigger knob because your dad has trouble gripping the original. It needs to fit the existing shaft, clear the knob next to it, and have a raised line he can feel with his thumb.
+Take the lid on my collar. I was prepared to pay somebody to design the housing. How many times would I have gone back to that person to ask for a slightly different lid? At some point I’d have decided the one I had was good enough.
 
-How many people own that exact stereo and want that exact knob?
+That’s what I love about writing software. I’ll try a change just because I’m curious. If it sucks, I’ll revert it. If I like it, I’ll probably think of three more things I want to try.
 
-Who cares?
+For the first time in 14 years of building LED projects, that’s how I feel about making the physical parts, too.
 
-You can measure the old one, describe what you want changed, print a prototype, and hand it to your dad. He’ll tell you in about three seconds what you got wrong.
+Which, come to think of it, is how you end up with 92 hours on a printer in a week.
 
-That’s the part of building hardware I want everybody to have access to. You get to make something for one particular person, watch them use it, and go home and make a better one.
-
-In my case, that person is me. And 12 minutes after I designed the box, I had some feedback.
+And a second printer on the way.
