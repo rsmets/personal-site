@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -18,13 +18,13 @@ interface Props {
 export async function getStaticPaths() {
 	const work = await getCollection('work');
 	return work.map((entry) => ({
-		params: { slug: entry.slug },
+		params: { slug: entry.id },
 		props: { entry },
 	}));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const projectMonth = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
 ---
 
@@ -42,19 +42,20 @@ const projectMonth = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 
 							<div class="details-row">
 								<p class="description">{entry.data.description}</p>
 								<div class="date-container">
-								{/* Format date for display as a range or ongoing project */}
-								<p class="date-item">
-									<span class="date-label">Started:</span>
-									{projectMonth.format(entry.data.startDate)}
-								</p>
-								{entry.data.endDate ? (
+									{/* Format date for display as a range or ongoing project */}
 									<p class="date-item">
-										<span class="date-label">Completed:</span>
-										{projectMonth.format(entry.data.endDate)}
+										<span class="date-label">Started:</span>&nbsp;
+										{projectMonth.format(entry.data.startDate)}
 									</p>
-								) : (
-									<p class="date-item ongoing">Ongoing</p>
-								)}
+									{entry.data.endDate ? (
+										<p class="date-item">
+											<span class="date-label">Completed:</span>&nbsp;
+											{projectMonth.format(entry.data.endDate)}
+										</p>
+									) : (
+										<p class="date-item ongoing">Ongoing</p>
+									)}
+								</div>
 							</div>
 						</div>
 					</Hero>

@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -18,17 +18,16 @@ interface Props {
 export async function getStaticPaths() {
 	const blog = await getCollection('blog');
 	return blog.map((entry) => ({
-		params: { slug: entry.slug },
+		params: { slug: entry.id },
 		props: { entry },
 	}));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 // Check if the blog post content includes citations
-const rawContent = entry.body;
-const hasCitations = rawContent.includes('citation:');
+const hasCitations = entry.body?.includes('citation:');
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
