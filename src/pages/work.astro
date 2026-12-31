@@ -8,9 +8,13 @@ import PortfolioPreview from '../components/PortfolioPreview.astro';
 import Hero from '../components/Hero.astro';
 import Grid from '../components/Grid.astro';
 
-const projects = (await getCollection('work')).sort(
-	(a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf(),
-);
+const projects = (await getCollection('work')).sort((a, b) => {
+	// Ongoing projects come first.
+	const endA = a.data.endDate?.getTime() ?? Infinity;
+	const endB = b.data.endDate?.getTime() ?? Infinity;
+	if (endA !== endB) return endB - endA;
+	return b.data.startDate.getTime() - a.data.startDate.getTime();
+});
 ---
 
 <BaseLayout
