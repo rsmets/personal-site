@@ -65,6 +65,14 @@ I originally wrote Found Audio because I was annoyed that I couldn’t stream my
 
 I’ve always afforded myself that luxury with software. If I want something badly enough to spend an evening writing it, that’s ample justification for doing so. For the first time, I feel the same way about making the physical pArts, _capitalization intended_.
 
+This Christmas I gave [the Santa I built in 2024](/work/agentic-ai-video-chat) access to my 3D printer.
+
+You can video chat with Santa, tell him what you’d like for Christmas, and watch as an LLM designs your gift in 3D. Want to change something? Just ask him. Once you’re happy with it, say “Santa, print this,” confirm the print, and off it goes to the X2D.
+
+_Ask for peace on Earth and you might get a little piece of Earth._
+
+I had a lot of fun showing this one off to the family. I’ll write a separate post about how Santa’s workshop works.
+
 I think we’re in the midst of another industrial revolution. I can finally iterate on a physical design the way I do with software. And thanks to advances in robotics and physical AI, a whole new wave of CAD “vibers” can print their designs at home.
 
 I’m particularly excited about all the things people are going to make that would never make financial sense to mass-produce.
