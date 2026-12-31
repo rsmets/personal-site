@@ -71,7 +71,7 @@ You can video chat with Santa, tell him what you’d like for Christmas, and wat
 
 _Ask for peace on Earth and you might get a little piece of Earth._
 
-I had a lot of fun showing this one off to the family. I’ll write a separate post about how Santa’s workshop works.
+I had a lot of fun showing this one off to the family. I wrote a separate post about [how Santa’s workshop works](/work/santa-2026).
 
 I think we’re in the midst of another industrial revolution. I can finally iterate on a physical design the way I do with software. And thanks to advances in robotics and physical AI, a whole new wave of CAD “vibers” can print their designs at home.
 

@@ -1,0 +1,110 @@
+---
+title: Santa 2026
+startDate: 2026-12-23T00:00:00Z
+endDate: 2026-12-25T00:00:00Z
+img: /assets/santa-2026/santa.webp
+img_alt: Santa’s video chat portrait with a Christmas tree and a workbench full of toys behind him
+description: |
+  Two years ago I built a Santa you could video chat with. This Christmas I gave him access to my 3D printer.
+tags:
+  - Generative AI
+  - Semantic CAD
+  - 3D Printing
+---
+
+import ImageCarousel from '../../components/ImageCarousel.astro';
+
+## Inception
+
+In 2023 I had [David Attenborough narrate our family Christmas dinner](/work/gen-ai-david). The following year I [cloned Santa, myself, and my mother-in-law](/work/agentic-ai-video-chat).
+
+I’d gone to all the trouble of giving Santa a vector database so he could remember what you wanted for Christmas. I’d neglected to give him any means of getting it for you.
+
+Well, this December I started [describing parts for my infinity collar to an LLM](/blog/the-industrial-revolution-at-home) and printing them on my Bambu Lab X2D. Why couldn’t you just tell Santa what to print?
+
+## Could I run Santa locally?
+
+Given what it cost me to run the 2024 version, I ended that post with a wish of my own. I wanted to run the whole thing on my Mac.
+
+I wrote a couple of benchmarks to see how quickly two sizes of Qwen3 could respond to “I like dinosaurs.” That’s about as far as I got with a local LLM. In the app itself I was still paying OpenAI to come up with Santa’s replies.
+
+I did get Whisper, Kokoro, and Ampixa’s TalkingHead running on my Mac. Whisper transcribed your half of the conversation, Kokoro gave Santa a voice, and TalkingHead animated his face.
+
+I think a 500 ms timeout in my code goes a long way toward explaining why I went back to Simli. That’s how long I was willing to wait for Santa to open his mouth before I went ahead and played his voice anyway.
+
+In two tests with TalkingHead already warmed up, it took 497 and 815 milliseconds to get the **first frame** of video. And I didn’t start the clock until I’d already generated the audio!
+
+_I’d even cached separate animations for “Ho ho!” and “Ho ho ho!”_
+
+For Christmas I used OpenAI’s Realtime API for the conversation. It replaced the string of calls I’d made to Whisper, Eliza, and ElevenLabs in 2024. As Santa spoke, I streamed the audio to Simli to animate him.
+
+One thing I hadn’t given much thought to was what happens when you interrupt Santa. I had to tell OpenAI how much of his answer you’d actually heard. Otherwise he’d carry on under the impression he’d already told you something he hadn’t gotten around to saying yet.
+
+## Santa’s first 15 gifts
+
+My first pass at Santa’s workshop was a dropdown with 15 designs. A little keyword matching would preselect one for you based on your conversation with Santa.
+
+Ask for more time and you’d get a clock with wings. Ask for peace on Earth and you’d get a little piece of Earth. A million dollars? A money tree.
+
+![Renderings of the original winged clock, cutaway globe, and tree growing coins](/assets/santa-2026/catalog.webp)
+
+_I actually wrote a regular expression to detect requests for world peace._
+
+It’s pretty amusing how much effort I put into guessing what everyone wanted for Christmas, given I’d just built an app to ask them.
+
+## Christmas Eve
+
+I did away with the dropdown, instructed Santa to make a pun out of whatever you asked for, and put a second OpenAI model to work designing the gift.
+
+In the example below, all I asked for was a sporty little car. It was Santa’s idea to put it on top of a whistle and call it a “Car-Tune.” I had to pass both halves of the conversation to the CAD model to let it in on the joke.
+
+<ImageCarousel slides={[
+  {
+    src: '/assets/santa-2026/revision-1.webp',
+    alt: 'Santa’s first Car-Tune design, a little red car on a whistle',
+    caption: '“I want a sporty little car.”',
+  },
+  {
+    src: '/assets/santa-2026/revision-2.webp',
+    alt: 'The same car and whistle with larger wheels and a raised rear wing',
+    caption: '“Give it bigger wheels and a wing on the back.”',
+  },
+  {
+    src: '/assets/santa-2026/revision-3.webp',
+    alt: 'A purple disco ball on a pedestal replaces the car',
+    caption: '“Forget that, let’s do something else. A disco ball!”',
+  },
+  {
+    src: '/assets/santa-2026/revision-4.webp',
+    alt: 'The disco ball flattened into an oval with a little ring on top',
+    caption: '“Make it flatter and put a ring on top.”',
+  },
+]} />
+
+The model sends back a JSON object describing each part by name. My Mac turns those instructions into a 3D model. When I asked for bigger wheels and a wing on the back, the LLM only had to send back the new wheels and the wing. I got to keep my whistle.
+
+Notice the “Added small connectors” in the screenshots? Two parts can look like they’re touching in the Three.js preview and be a fraction of a millimeter apart. I use Manifold to find and bridge those gaps. If I still have more than one piece, I hold off on generating the STL.
+
+## Christmas morning
+
+If each gift took an hour to print, I’d have to invite the family back the following day to pick up their Christmas presents.
+
+I got a kick out of the timestamps on two of my commits.
+
+At 9:49 a.m. I updated the prompt asking the LLM to design gifts that would take about 20 minutes to print.
+
+At 10:04 a.m. I asked Bambu Studio how long they’d take to print.
+
+The app calls Bambu Studio from the command line, gets the estimate, resizes the model, and slices it again. It tries up to five sizes to get as close to 20 minutes as possible, including printer warm-up.
+
+Say “Santa, print this” and you’ll get a chance to review the print. Once you’ve checked that the bed is clear and read back a one-time confirmation phrase, the app sends the job to the X2D via [MCP](/blog/mcp).
+
+![Three models saved on Christmas Day, a disco ball in shoes, a dog in a gown, and a three-eyed alien in a flying saucer](/assets/santa-2026/christmas-day.webp)
+
+_Renderings of a few of the designs from Christmas Day. The one on the right is called “Take Me to Your Foyer.”_
+
+I had a lot of fun showing this one off to the family. A dog was one of my original 15 designs. I’m fairly certain I’d never have gotten around to a dog in an evening gown with a bow on each ear.
+
+Bambu Studio estimated 20 minutes and 2 seconds for the little lady pictured above. We added a flower for her to stand on and a name tag, bringing the estimate to 21 minutes and 19 seconds. That’s the version we sent to the printer.
+
+I still haven’t made the app public. But if you asked for world peace this year, <a href="/assets/santa-2026/piece-of-earth.stl" download>here’s your little piece of Earth (STL)</a>.
