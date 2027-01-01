@@ -1,0 +1,25 @@
+Visit,Turn,Request type,Recording,Workshop result,End of recording to first speech (ms),End of recording to visible preview (ms),End of recording to sliced file (ms)
+Hosted (OpenAI and Simli),1,New gift,I want a sporty little car.,Sliced,1248,11866,18694
+Hosted (OpenAI and Simli),2,Revision,Give it bigger wheels and a wing on the back.,Sliced,1173,4755,10620
+Hosted (OpenAI and Simli),3,New gift,"Forget that, let's do something else. A disco ball!",Sliced,1459,10030,19792
+Hosted (OpenAI and Simli),4,Revision,Make it flatter and put a ring on top.,Sliced,1252,4992,18756
+Hosted (OpenAI and Simli),5,New gift,Forget that. I want a penguin wearing a top hat.,Sliced,1292,9815,18127
+Hosted (OpenAI and Simli),6,Revision,Give him a bow tie.,Sliced,1362,4490,16463
+Local 1 (short part descriptions),1,New gift,I want a sporty little car.,Sliced,4105,4245,9091
+Local 1 (short part descriptions),2,Revision,Give it bigger wheels and a wing on the back.,Sliced,5163,3753,13614
+Local 1 (short part descriptions),3,New gift,"Forget that, let's do something else. A disco ball!",designError,5789,,
+Local 1 (short part descriptions),4,Revision,Make it flatter and put a ring on top.,designError,4468,,
+Local 1 (short part descriptions),5,New gift,Forget that. I want a penguin wearing a top hat.,Sliced,6626,11807,22018
+Local 1 (short part descriptions),6,Revision,Give him a bow tie.,Sliced,5722,3403,16467
+Local 2 (structured parts),1,New gift,I want a sporty little car.,Sliced,4080,10138,18696
+Local 2 (structured parts),2,Revision,Give it bigger wheels and a wing on the back.,Sliced,4387,4584,7703
+Local 2 (structured parts),3,New gift,"Forget that, let's do something else. A disco ball!",Sliced,6597,12424,16834
+Local 2 (structured parts),4,Revision,Make it flatter and put a ring on top.,Sliced,4537,4145,7994
+Local 2 (structured parts),5,New gift,Forget that. I want a penguin wearing a top hat.,Sliced,4446,16382,22795
+Local 2 (structured parts),6,Revision,Give him a bow tie.,Sliced,6099,4691,16500
+Local 3 (revised placement),1,New gift,I want a sporty little car.,Sliced,3469,8848,13030
+Local 3 (revised placement),2,Revision,Give it bigger wheels and a wing on the back.,Sliced,5996,6298,15300
+Local 3 (revised placement),3,New gift,"Forget that, let's do something else. A disco ball!",Sliced,5752,11964,15706
+Local 3 (revised placement),4,Revision,Make it flatter and put a ring on top.,Sliced,3747,3978,6411
+Local 3 (revised placement),5,New gift,Forget that. I want a penguin wearing a top hat.,Sliced,4444,15976,23905
+Local 3 (revised placement),6,Revision,Give him a bow tie.,Sliced,5583,5217,15024

@@ -1,7 +1,7 @@
 ---
 title: Santa 2026
 startDate: 2026-12-23T00:00:00Z
-endDate: 2026-12-25T00:00:00Z
+endDate: 2026-12-31T00:00:00Z
 img: /assets/santa-2026/santa.webp
 img_alt: Santa’s video chat portrait with a Christmas tree and a workbench full of toys behind him
 description: |
@@ -13,6 +13,7 @@ tags:
 ---
 
 import ImageCarousel from '../../components/ImageCarousel.astro';
+import SantaComparison from '../../components/SantaComparison.astro';
 
 ## Inception
 
@@ -26,7 +27,7 @@ Well, this December I started [describing parts for my infinity collar to an LLM
 
 Given what it cost me to run the 2024 version, I ended that post with a wish of my own. I wanted to run the whole thing on my Mac.
 
-I wrote a couple of benchmarks to see how quickly two sizes of Qwen3 could respond to “I like dinosaurs.” That’s about as far as I got with a local LLM. In the app itself I was still paying OpenAI to come up with Santa’s replies.
+Before Christmas I got as far as timing how quickly two sizes of Qwen3 could respond to “I like dinosaurs.” In the app itself I was still paying OpenAI to come up with Santa’s replies.
 
 I did get Whisper, Kokoro, and Ampixa’s TalkingHead running on my Mac. Whisper transcribed your half of the conversation, Kokoro gave Santa a voice, and TalkingHead animated his face.
 
@@ -106,5 +107,47 @@ _Renderings of a few of the designs from Christmas Day. The one on the right is 
 I had a lot of fun showing this one off to the family. A dog was one of my original 15 designs. I’m fairly certain I’d never have gotten around to a dog in an evening gown with a bow on each ear.
 
 Bambu Studio estimated 20 minutes and 2 seconds for the little lady pictured above. We added a flower for her to stand on and a name tag, bringing the estimate to 21 minutes and 19 seconds. That’s the version we sent to the printer.
+
+## New Year’s Eve
+
+Two years and six days late, I got my [Christmas wish](/work/agentic-ai-video-chat#desired-improvements).
+
+I put Whisper, Kokoro and TalkingHead back together and used Qwen3 4B for both the conversation and the CAD. I could finally have the whole visit on my M1 Pro without an internet connection.
+
+My automated test asked Santa for a blue toy train. I was pretty pleased with it until I opened the file for a candy cane and found a cab, a hood, a roof and a chimney.
+
+I’d done a remarkably good job of explaining to Qwen how to build a train.
+
+I saved the train instructions for people who actually wanted trains. Then I played both Santas the same six clips of synthetic speech. I asked for the car and disco ball from earlier, a penguin in a top hat and one change to each.
+
+My Mac beat OpenAI by almost eight seconds on the car!
+
+<SantaComparison
+  local={{ image: 'first-car', alt: 'Qwen’s first sporty little car, a rectangular block on four wheels', caption: 'Qwen3 · 4.2 s' }}
+  hosted={{ image: 'hosted-car', alt: 'OpenAI’s little red coupe with a curved roof, headlights and a tail fin', caption: 'OpenAI · 11.9 s' }}
+/>
+
+In fairness to OpenAI, it built the rest of the car.
+
+Whisper got every word of “I want a sporty little car” right. It also heard “disco ball” just fine. I didn’t get a model for either of the disco ball requests.
+
+I’d tried to speed things up by letting Qwen describe each part in one line of text. I went back to requiring separate JSON fields for shape, dimensions and placement. This time I got all six models, including a penguin wearing a bow tie on his hat.
+
+I added a few rules for how the parts fit together and got the tie down to his neck.
+
+<SantaComparison
+  local={{ image: 'local-penguin', alt: 'A blue bird with a top hat, bow tie and two stick legs', caption: 'Qwen3' }}
+  hosted={{ image: 'hosted-penguin', alt: 'A dark penguin with flippers, webbed feet, a bow tie and a tilted top hat', caption: 'OpenAI' }}
+/>
+
+On the last run, the median wait from the end of a recording to seeing the model was **7.6 seconds on my Mac and 7.4 seconds with OpenAI**. I doubt I’d have noticed the difference.
+
+I did notice the silence. The median wait for Santa to start talking was **5 seconds on my Mac and 1.3 seconds with OpenAI and Simli**. [Here are the timings for all four visits (CSV).](/assets/santa-2026/visit-times.csv)
+
+Once Santa got going, I thought the local avatar and real-time voice chat were both pretty darn good. I’d happily run those on my Mac next Christmas.
+
+The weakest link was the 3D design. My Mac rendered both of those penguins. For now, I’d still want a frontier model designing the gifts.
+
+If I have to anticipate everything my family might ask for and teach Santa how to build it, I’m right back to populating that dropdown.
 
 I still haven’t made the app public. But if you asked for world peace this year, <a href="/assets/santa-2026/piece-of-earth.stl" download>here’s your little piece of Earth (STL)</a>.

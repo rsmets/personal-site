@@ -1,0 +1,34 @@
+---
+interface Props {
+  local: { image: string; alt: string; caption: string };
+  hosted: { image: string; alt: string; caption: string };
+}
+
+const { local, hosted } = Astro.props;
+---
+
+<div class="comparison">
+  {[local, hosted].map(({ image, alt, caption }) => (
+    <figure>
+      <img src={`/assets/santa-2026/${image}.webp`} alt={alt} width="471" height="327" loading="lazy" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1rem);
+    text-align: center;
+  }
+  img {
+    display: block;
+    width: 100%;
+  }
+  figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.9em;
+  }
+</style>
