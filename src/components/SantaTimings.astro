@@ -1,0 +1,58 @@
+---
+interface Props {
+  rows: [string, number, number, number][];
+}
+
+const { rows } = Astro.props;
+const seconds = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+
+<table>
+  <caption>Median wait in seconds from the end of each recording</caption>
+  <thead>
+    <tr>
+      <th scope="col">Wait for</th>
+      <th scope="col">Mini Transcribe</th>
+      <th scope="col">GPT-Transcribe</th>
+      <th scope="col">Local Whisper</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map(([label, ...times]) => (
+      <tr>
+        <th scope="row">{label}</th>
+        {times.map((ms) => <td>{seconds.format(ms / 1000)}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+  }
+  caption {
+    text-align: left;
+    padding-bottom: 0.5rem;
+    color: var(--gray-300);
+  }
+  th, td {
+    padding: 0.55rem 0.25rem;
+    border-bottom: 1px solid var(--gray-800);
+  }
+  th:first-child {
+    text-align: left;
+    padding-left: 0;
+  }
+  thead th {
+    vertical-align: bottom;
+    border-bottom-color: var(--gray-500);
+  }
+  tbody th {
+    font-weight: 500;
+  }
+</style>
